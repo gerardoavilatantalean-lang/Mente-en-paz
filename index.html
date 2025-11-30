@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma de apoyo en salud mental para estudiantes">
+    <title>Mente en Paz - Apoyo Estudiantil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Botón flotante de chatbot -->
+    <button class="chat-button" id="chatButton">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Chatbot -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <h3>💬 Asistente Virtual</h3>
+            <button class="close-chat" id="closeChat">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🧠 Mente en Paz</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#cuestionario">Evalúate</a></li>
+                <li><a href="#respiracion">Respiración</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#checkin">Check-in</a></li>
+                <li><a href="#mitos">Mitos</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#ayuda">Ayuda</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1 class="fade-in">Bienvenido a Mente en Paz</h1>
+            <p class="fade-in">Un espacio seguro para tu bienestar emocional</p>
+            <p class="fade-in">Tu salud mental importa. Aquí encontrarás apoyo, recursos y orientación.</p>
+            <a href="#cuestionario" class="btn">Comienza Ahora</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Por qué Mente en Paz -->
+        <section class="section-reveal">
+            <h2>¿Por qué Mente en Paz?</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🔒</div>
+                    <h3>100% Anónimo</h3>
+                    <p>Tus respuestas son completamente confidenciales. No guardamos ningún dato personal.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💙</div>
+                    <h3>Espacio Seguro</h3>
+                    <p>Sin juicios, sin presiones. Solo apoyo y comprensión para lo que estés pasando.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Recursos Útiles</h3>
+                    <p>Técnicas prácticas, información confiable y contactos de ayuda profesional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Check-in Diario -->
+        <section id="checkin" class="section-reveal">
+            <h2>📊 Check-in Diario</h2>
+            <p style="text-align: center; margin-bottom: 30px;">¿Cómo te has sentido esta semana?</p>
+            <div class="checkin-container">
+                <div class="mood-selector">
+                    <h3>¿Cómo te sientes hoy?</h3>
+                    <div class="mood-options">
+                        <button class="mood-btn" data-mood="5" title="Excelente">😄</button>
+                        <button class="mood-btn" data-mood="4" title="Bien">🙂</button>
+                        <button class="mood-btn" data-mood="3" title="Normal">😐</button>
+                        <button class="mood-btn" data-mood="2" title="Mal">😟</button>
+                        <button class="mood-btn" data-mood="1" title="Muy mal">😢</button>
+                    </div>
+                </div>
+                <div class="mood-chart">
+                    <canvas id="moodChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicio de Respiración -->
+        <section id="respiracion" class="section-reveal">
+            <h2>🧘‍♀️ Ejercicio de Respiración</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Respira profundo y relájate</p>
+            <div class="breathing-container">
+                <div class="breathing-circle" id="breathingCircle">
+                    <div class="breathing-text" id="breathingText">Inhala</div>
+                </div>
+                <div class="breathing-controls">
+                    <button class="btn" id="startBreathing">Iniciar Ejercicio</button>
+                    <button class="btn" id="stopBreathing" style="display:none;">Detener</button>
+                </div>
+                <div class="breathing-info">
+                    <p><strong>Técnica 4-7-8:</strong></p>
+                    <p>Inhala por 4 segundos → Mantén 7 segundos → Exhala por 8 segundos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuestionario -->
+        <section id="cuestionario" class="section-reveal">
+            <h2>¿Cómo te sientes hoy?</h2>
+            <div class="cuestionario">
+                <form id="formCuestionario">
+                    <div class="pregunta">
+                        <label>1. ¿Cómo describirías tu estado de ánimo hoy?</label>
+                        <select id="animo" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="5">Muy bien - Me siento genial</option>
+                            <option value="4">Bien - Estoy tranquilo/a</option>
+                            <option value="3">Regular - Ni bien ni mal</option>
+                            <option value="2">Mal - No me siento bien</option>
+                            <option value="1">Muy mal - Necesito ayuda</option>
+                        </select>
+                    </div>
+
+                    <div class="pregunta">
+                        <label>2. ¿Qué nivel de estrés sientes? (1 = nada, 10 = mucho)</label>
+                        <input type="range" id="estres" min="1" max="10" value="5">
+                        <div class="range-value" id="estresValue">5</div>
+                    </div>
+
+                    <div class="pregunta">
+                        <label>3. ¿Has tenido problemas para dormir últimamente?</label>
+                        <select id="sueno" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="1">No, duermo bien</option>
+                            <option value="2">A veces me cuesta dormir</option>
+                            <option value="3">Sí, tengo problemas para dormir</option>
+                        </select>
+                    </div>
+
+                    <div class="pregunta">
+                        <label>4. ¿Qué te preocupa más? (puedes marcar varias)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="preocupacion" value="notas"> Mis notas y tareas</label>
+                            <label><input type="checkbox" name="preocupacion" value="familia"> Situación familiar</label>
+                            <label><input type="checkbox" name="preocupacion" value="amigos"> Relaciones con amigos</label>
+                            <label><input type="checkbox" name="preocupacion" value="futuro"> Mi futuro</label>
+                            <label><input type="checkbox" name="preocupacion" value="autoestima"> Cómo me veo o me siento conmigo</label>
+                            <label><input type="checkbox" name="preocupacion" value="otro"> Otra cosa</label>
+                        </div>
+                    </div>
+
+                    <div class="pregunta">
+                        <label>5. ¿Te gustaría hablar con alguien sobre cómo te sientes?</label>
+                        <select id="hablar" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="si">Sí, me gustaría hablar</option>
+                            <option value="no">No por ahora</option>
+                            <option value="nose">No estoy seguro/a</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn">Ver Resultados y Recursos</button>
+                </form>
+
+                <div id="resultado"></div>
+            </div>
+        </section>
+
+        <!-- Recursos -->
+        <section id="recursos" class="section-reveal">
+            <h2>Recursos para ti</h2>
+            
+            <!-- Música Relajante -->
+            <div class="music-player">
+                <h3>🎵 Música Relajante</h3>
+                <div class="music-controls">
+                    <button class="music-btn" data-type="nature">🌿 Naturaleza</button>
+                    <button class="music-btn" data-type="rain">🌧️ Lluvia</button>
+                    <button class="music-btn" data-type="meditation">🧘 Meditación</button>
+                    <button class="music-btn" id="stopMusic">⏹️ Detener</button>
+                </div>
+                <div id="musicPlayer"></div>
+            </div>
+
+            <div class="recursos-list">
+                <div class="recurso-item">
+                    <h4>🧘‍♀️ Técnicas de Respiración</h4>
+                    <p><strong>Respiración 4-7-8:</strong> Inhala por 4 segundos, mantén 7 segundos, exhala por 8 segundos. Repite 4 veces. Ayuda a calmar la ansiedad.</p>
+                    <a href="#respiracion" class="btn-small">Probar ahora</a>
+                </div>
+
+                <div class="recurso-item">
+                    <h4>📝 Manejo del Estrés Académico</h4>
+                    <p><strong>Tips:</strong> Divide tareas grandes en pequeñas, estudia en bloques de 25 minutos con descansos, pide ayuda cuando no entiendas algo, recuerda que una nota no define tu valor.</p>
+                </div>
+
+                <div class="recurso-item">
+                    <h4>💪 Autocuidado Diario</h4>
+                    <p><strong>Hábitos saludables:</strong> Duerme 8 horas, toma agua, haz ejercicio (aunque sea caminar 15 min), habla con alguien de confianza, date tiempo para cosas que disfrutas.</p>
+                </div>
+
+                <div class="recurso-item">
+                    <h4>🎵 Videos de Meditación</h4>
+                    <div class="video-container">
+                        <iframe width="100%" height="315" src="https://www.youtube.com/embed/inpok4MKVLM" title="Meditación guiada" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="recurso-item">
+                    <h4>📖 Diario de Emociones</h4>
+                    <p>Escribe cómo te sientes cada día. No tiene que ser perfecto, solo honesto. Te ayuda a entender tus emociones y liberar tensiones.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mitos vs Realidad -->
+        <section id="mitos" class="section-reveal">
+            <h2>🧠 Mitos vs Realidad</h2>
+            <div class="mitos-container">
+                <div class="mito-card">
+                    <div class="mito-icon">❌</div>
+                    <h3>MITO</h3>
+                    <p>"Los problemas de salud mental son señal de debilidad"</p>
+                    <div class="mito-divider"></div>
+                    <div class="realidad-icon">✅</div>
+                    <h3>REALIDAD</h3>
+                    <p>La salud mental no tiene nada que ver con la fuerza o debilidad. Pedir ayuda es de valientes.</p>
+                </div>
+
+                <div class="mito-card">
+                    <div class="mito-icon">❌</div>
+                    <h3>MITO</h3>
+                    <p>"Los adolescentes no tienen problemas reales de salud mental"</p>
+                    <div class="mito-divider"></div>
+                    <div class="realidad-icon">✅</div>
+                    <h3>REALIDAD</h3>
+                    <p>La mitad de los trastornos de salud mental comienzan antes de los 14 años. Tus problemas son válidos.</p>
+                </div>
+
+                <div class="mito-card">
+                    <div class="mito-icon">❌</div>
+                    <h3>MITO</h3>
+                    <p>"Hablar de tus problemas los empeora"</p>
+                    <div class="mito-divider"></div>
+                    <div class="realidad-icon">✅</div>
+                    <h3>REALIDAD</h3>
+                    <p>Expresar tus emociones es saludable. Compartir tus problemas es el primer paso para sentirte mejor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section id="testimonios" class="section-reveal">
+            <h2>💬 Testimonios</h2>
+            <p style="text-align: center; margin-bottom: 30px;">No estás solo/a. Historias de estudiantes como tú:</p>
+            <div class="testimonios-slider">
+                <div class="testimonio-card">
+                    <div class="testimonio-content">
+                        <p>"Pensaba que era el único con ansiedad por los exámenes. Usar esta plataforma me ayudó a entender que es normal y encontré técnicas que me funcionan. Ahora me siento más tranquilo."</p>
+                    </div>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">🙂</div>
+                        <div>
+                            <strong>Estudiante de 3ro</strong>
+                            <p>15 años</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonio-card">
+                    <div class="testimonio-content">
+                        <p>"Me costaba mucho pedir ayuda porque pensaba que me iban a juzgar. Esta página me dio el valor para hablar con el psicólogo del colegio. Fue la mejor decisión."</p>
+                    </div>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">😊</div>
+                        <div>
+                            <strong>Estudiante de 4to</strong>
+                            <p>16 años</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonio-card">
+                    <div class="testimonio-content">
+                        <p>"Los ejercicios de respiración me salvaron durante los exámenes finales. Ahora los uso siempre que me siento abrumada. Realmente funcionan."</p>
+                    </div>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">😌</div>
+                        <div>
+                            <strong>Estudiante de 5to</strong>
+                            <p>17 años</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ayuda Profesional -->
+        <section id="ayuda" class="section-reveal">
+            <h2>¿Necesitas Ayuda Profesional?</h2>
+            <p style="text-align: center; margin-bottom: 30px;">No estás solo/a. Estas personas están aquí para ayudarte:</p>
+            
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">📞</div>
+                    <h3>Línea 113</h3>
+                    <p><strong>Gratuita - 24/7</strong></p>
+                    <p>Servicio de orientación en salud mental del Ministerio de Salud. Llamada confidencial y gratuita desde cualquier teléfono.</p>
+                    <a href="tel:113" class="btn-small">Llamar Ahora</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🏫</div>
+                    <h3>Psicólogo Escolar</h3>
+                    <p>En Fe y Alegría N°36 contamos con psicólogo/a disponible. Pide una cita en la Dirección o TOE.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🏥</div>
+                    <h3>Centro de Salud</h3>
+                    <p>El centro de salud de tu zona tiene servicio de psicología gratuito. Pide cita con tu DNI o seguro SIS.</p>
+                </div>
+            </div>
+
+            <div class="ayuda-urgente">
+                <h3>⚠️ Si es una emergencia</h3>
+                <p>Si estás en crisis o piensas en hacerte daño:</p>
+                <p><a href="tel:113">LLAMA AL 113 AHORA</a></p>
+                <p>O acude al hospital más cercano. Tu vida importa.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>Mente en Paz</strong> - Proyecto de Desarrollo Personal, Ciudadanía y Cívica</p>
+            <p>I.E. Fe y Alegría N°36 - 2025</p>
+            <p style="margin-top: 15px; font-size: 14px;">Este sitio no reemplaza la atención profesional. Si necesitas ayuda urgente, contacta a un profesional de salud mental.</p>
+            <div class="social-links">
+                <p>Comparte este recurso:</p>
+                <button class="share-btn" data-platform="whatsapp"><i class="fab fa-whatsapp"></i></button>
+                <button class="share-btn" data-platform="facebook"><i class="fab fa-facebook"></i></button>
+                <button class="share-btn" data-platform="twitter"><i class="fab fa-twitter"></i></button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
